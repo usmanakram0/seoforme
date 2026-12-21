@@ -174,7 +174,8 @@ export function FooterMark({ className }: { className?: string }) {
       const edge = keep(new THREE.LineBasicMaterial({ color: "#e4e2ff", transparent: true, opacity: 0.55 }));
       const mark = new THREE.Group();
       parsed.paths.forEach((path) => {
-        const material = path.userData?.node?.getAttribute("id") === "base" ? body : accent;
+        const node = path.userData.node;
+        const material = node instanceof Element && node.getAttribute("id") === "base" ? body : accent;
         path.toShapes().forEach((shape) => {
           const geometry = keep(
             new THREE.ExtrudeGeometry(shape, {
